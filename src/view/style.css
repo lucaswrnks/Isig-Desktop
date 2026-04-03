@@ -1,0 +1,85 @@
+/* ISIG Paris Desktop – Theme Vert Epure */
+.root { -fx-font-family: "Segoe UI", Arial, sans-serif; -fx-font-size: 13px; -fx-background-color: #f4f4f5; }
+
+.login-root { -fx-background-color: #f0fdf4; }
+.login-header { -fx-padding: 40 0 28 0; -fx-background-color: #15803d; -fx-min-width: 480; }
+.login-title  { -fx-font-size: 30px; -fx-font-weight: bold; -fx-fill: white; }
+.login-subtitle { -fx-font-size: 12px; -fx-fill: #bbf7d0; }
+.login-card { -fx-background-color: white; -fx-padding: 30 36; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 14, 0, 0, 4); }
+
+.sidebar { -fx-background-color: white; -fx-border-color: #e4e4e7; -fx-border-width: 0 1 0 0; }
+.sidebar-header { -fx-padding: 18 14 14 14; -fx-background-color: #15803d; }
+.sidebar-brand   { -fx-font-size: 17px; -fx-font-weight: bold; -fx-fill: white; }
+.sidebar-welcome { -fx-font-size: 11px; -fx-text-fill: #bbf7d0; }
+.sidebar-role    { -fx-font-size: 10px; -fx-text-fill: #86efac; -fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 99; -fx-padding: 2 8; }
+
+.nav-btn { -fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14; -fx-font-size: 13px; -fx-text-fill: #52525b; -fx-cursor: hand; -fx-background-radius: 0; -fx-border-width: 0; }
+.nav-btn:hover  { -fx-background-color: #f0fdf4; -fx-text-fill: #15803d; }
+.nav-active     { -fx-background-color: #dcfce7; -fx-text-fill: #15803d; -fx-font-weight: bold; }
+.nav-logout     { -fx-text-fill: #b91c1c; }
+.nav-logout:hover { -fx-background-color: #fef2f2; }
+
+.root-pane    { -fx-background-color: #f4f4f5; }
+.main-content { -fx-padding: 24; }
+.main-scroll  { -fx-background-color: transparent; -fx-background: transparent; }
+.main-scroll > .viewport { -fx-background-color: transparent; }
+
+.page-title    { -fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #18181b; }
+.page-subtitle { -fx-font-size: 12px; -fx-fill: #71717a; }
+.form-title    { -fx-font-size: 15px; -fx-font-weight: bold; -fx-fill: #18181b; }
+.form-label    { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3f3f46; }
+.hint-label    { -fx-font-size: 11px; -fx-text-fill: #a1a1aa; }
+.status-label  { -fx-font-size: 12px; }
+.error-label   { -fx-text-fill: #b91c1c; -fx-font-size: 12px; -fx-background-color: #fef2f2; -fx-background-radius: 6; -fx-padding: 8 12; }
+.chart-legend-label { -fx-font-size: 11px; -fx-text-fill: #71717a; }
+
+.form-input { -fx-background-color: white; -fx-border-color: #e4e4e7; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10; -fx-font-size: 13px; }
+.form-input:focused { -fx-border-color: #22c55e; -fx-effect: dropshadow(gaussian, rgba(34,197,94,0.15), 4, 0, 0, 0); }
+
+.btn-primary { -fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 9 18; -fx-cursor: hand; }
+.btn-primary:hover { -fx-background-color: #15803d; -fx-effect: dropshadow(gaussian, rgba(22,163,74,0.3), 6, 0, 0, 2); }
+.btn-secondary { -fx-background-color: white; -fx-text-fill: #52525b; -fx-border-color: #e4e4e7; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand; }
+.btn-secondary:hover { -fx-background-color: #f4f4f5; }
+.btn-danger { -fx-background-color: #ef4444; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 9 14; -fx-cursor: hand; }
+.btn-danger:hover { -fx-background-color: #dc2626; }
+
+.stat-card { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18 22; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2); }
+.stat-label { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717a; }
+.stat-value { -fx-font-size: 34px; -fx-font-weight: bold; }
+.stat-green  .stat-value { -fx-text-fill: #16a34a; }
+.stat-blue   .stat-value { -fx-text-fill: #2563eb; }
+.stat-amber  .stat-value { -fx-text-fill: #d97706; }
+.stat-purple .stat-value { -fx-text-fill: #7c3aed; }
+
+.chart-card { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2); }
+.chart-title { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #3f3f46; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-background      { -fx-background-color: transparent; }
+
+.table-view { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e4e4e7; -fx-border-radius: 10; }
+.table-view .column-header-background { -fx-background-color: #f4f4f5; }
+.table-view .column-header .label { -fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #71717a; }
+.table-row-cell:selected { -fx-background-color: #dcfce7; -fx-text-fill: #15803d; }
+.table-row-cell:hover    { -fx-background-color: #f0fdf4; }
+
+.form-panel { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 22; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2); }
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb { -fx-background-color: #d4d4d8; -fx-background-radius: 99; }
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover { -fx-background-color: #4ade80; }
+
+/* Nouvelles cartes stat formations/classes */
+.stat-teal  .stat-value { -fx-text-fill: #0891b2; }
+.stat-rose  .stat-value { -fx-text-fill: #e11d48; }
+
+/* ── PATCH : Visibilité des labels d'axe ── */
+.chart .axis .tick-label {
+    -fx-font-size: 11px;
+    -fx-fill: #52525b;
+}
+.chart .axis-label {
+    -fx-font-size: 12px;
+    -fx-fill: #3f3f46;
+}
+.chart-bar {
+    -fx-background-radius: 3 3 0 0;
+}

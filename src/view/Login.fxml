@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="controller.LoginController"
+      styleClass="login-root" alignment="CENTER" spacing="0">
+    <VBox styleClass="login-header" alignment="CENTER" spacing="8">
+        <Text text="ISIG Paris" styleClass="login-title"/>
+        <Text text="Institut Superieur d'Informatique et de Gestion" styleClass="login-subtitle"/>
+    </VBox>
+    <VBox styleClass="login-card" alignment="CENTER_LEFT" spacing="18" maxWidth="380">
+        <Text text="Connexion" styleClass="form-title"/>
+        <VBox spacing="6">
+            <Label text="Adresse email" styleClass="form-label"/>
+            <TextField fx:id="emailField" promptText="admin@isig.fr" styleClass="form-input"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Mot de passe" styleClass="form-label"/>
+            <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="form-input"/>
+        </VBox>
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" maxWidth="340"/>
+        <VBox fx:id="loadingBox" alignment="CENTER" spacing="8">
+            <ProgressIndicator prefWidth="28" prefHeight="28"/>
+            <Label text="Connexion en cours..." styleClass="form-label"/>
+        </VBox>
+        <Button fx:id="loginBtn" text="Se connecter" styleClass="btn-primary"
+                maxWidth="Infinity" onAction="#handleLogin"/>
+        <Label text="Acces reserve au personnel autorise." styleClass="hint-label"/>
+    </VBox>
+</VBox>

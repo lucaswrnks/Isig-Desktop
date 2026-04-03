@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.SessionController" styleClass="root-pane">
+    <left>
+        <VBox styleClass="sidebar" spacing="4" minWidth="210">
+            <VBox styleClass="sidebar-header" spacing="6"><Text text="ISIG Paris" styleClass="sidebar-brand"/></VBox>
+            <Separator/>
+            <Button fx:id="btnDashboard"   text="Tableau de bord" styleClass="nav-btn" maxWidth="Infinity" onAction="#goDashboard"/>
+            <Button fx:id="btnEtudiants"   text="Etudiants"       styleClass="nav-btn" maxWidth="Infinity" onAction="#goEtudiants"/>
+            <Button fx:id="btnEnseignants" text="Enseignants"     styleClass="nav-btn" maxWidth="Infinity" onAction="#goEnseignants"/>
+            <Button fx:id="btnCours"       text="Cours"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goCours"/>
+            <Button fx:id="btnNotes"       text="Notes"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goNotes"/>
+            <Button fx:id="btnSalles"      text="Salles"          styleClass="nav-btn" maxWidth="Infinity" onAction="#goSalles"/>
+            <Button fx:id="btnContacts"    text="Contacts"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goContacts"/>
+            <Button fx:id="btnSessions"    text="Sessions"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goSessions"/>
+            <Button fx:id="btnFormations"  text="Formations"      styleClass="nav-btn" maxWidth="Infinity" onAction="#goFormations"/>
+            <Button fx:id="btnClasses"     text="Classes"         styleClass="nav-btn" maxWidth="Infinity" onAction="#goClasses"/>
+            <Button fx:id="btnUsers"       text="Utilisateurs"    styleClass="nav-btn" maxWidth="Infinity" onAction="#goUsers"/>
+            <Region VBox.vgrow="ALWAYS"/><Separator/>
+            <Button text="Deconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+    <center>
+        <HBox styleClass="main-content" spacing="16">
+
+            <!-- Tableau gauche -->
+            <VBox HBox.hgrow="ALWAYS" spacing="10">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Text text="Sessions" styleClass="page-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="140" styleClass="form-input"/>
+                    <ComboBox fx:id="filterFormationCombo" prefWidth="165" styleClass="form-input" promptText="Formation..."/>
+                    <ComboBox fx:id="filterClasseCombo"   prefWidth="145" styleClass="form-input" promptText="Classe..."/>
+                    <Button text="Actualiser" styleClass="btn-secondary" onAction="#handleRefresh"/>
+                </HBox>
+                <Label fx:id="statusLabel" styleClass="status-label"/>
+                <HBox spacing="8">
+                    <Label text="Rouge = complet" style="-fx-background-color:#fef2f2;-fx-background-radius:4;-fx-padding:3 8;-fx-font-size:11px;-fx-text-fill:#b91c1c;"/>
+                    <Label text="Orange = 75%+"   style="-fx-background-color:#fffbeb;-fx-background-radius:4;-fx-padding:3 8;-fx-font-size:11px;-fx-text-fill:#92400e;"/>
+                </HBox>
+                <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId"          text="ID"         prefWidth="40"/>
+                        <TableColumn fx:id="colTitre"       text="Titre"      prefWidth="150"/>
+                        <TableColumn fx:id="colCours"       text="Cours"      prefWidth="110"/>
+                        <TableColumn fx:id="colEnseignant"  text="Enseignant" prefWidth="110"/>
+                        <TableColumn fx:id="colDebut"       text="Debut"      prefWidth="120"/>
+                        <TableColumn fx:id="colInscrits"    text="Inscrits"   prefWidth="75"/>
+                        <TableColumn fx:id="colTaux"        text="Taux"       prefWidth="60"/>
+                        <TableColumn fx:id="colClasses"     text="Classes"    prefWidth="160"/>
+                    </columns>
+                    <placeholder><Label text="Aucune session"/></placeholder>
+                </TableView>
+                <!-- Boutons étudiant -->
+                <HBox spacing="10">
+                </HBox>
+            </VBox>
+
+            <!-- Formulaire droite -->
+        </HBox>
+    </center>
+</BorderPane>

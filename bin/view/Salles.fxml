@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import javafx.scene.text.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.SalleController" styleClass="root-pane">
+    <left><VBox styleClass="sidebar" spacing="4" minWidth="210">
+        <VBox styleClass="sidebar-header" spacing="6"><Text text="ISIG Paris" styleClass="sidebar-brand"/></VBox><Separator/>
+        <Button fx:id="btnDashboard"   text="Tableau de bord" styleClass="nav-btn" maxWidth="Infinity" onAction="#goDashboard"/>
+        <Button fx:id="btnEtudiants"   text="Etudiants"       styleClass="nav-btn" maxWidth="Infinity" onAction="#goEtudiants"/>
+        <Button fx:id="btnEnseignants" text="Enseignants"     styleClass="nav-btn" maxWidth="Infinity" onAction="#goEnseignants"/>
+        <Button fx:id="btnCours"       text="Cours"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goCours"/>
+        <Button fx:id="btnNotes"       text="Notes"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goNotes"/>
+        <Button fx:id="btnSalles"      text="Salles"          styleClass="nav-btn,nav-active" maxWidth="Infinity"/>
+        <Button fx:id="btnContacts"    text="Contacts"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goContacts"/>
+            <Button fx:id="btnSessions"    text="Sessions"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goSessions"/>
+            <Button fx:id="btnFormations"  text="Formations"      styleClass="nav-btn" maxWidth="Infinity" onAction="#goFormations"/>
+            <Button fx:id="btnClasses"     text="Classes"         styleClass="nav-btn" maxWidth="Infinity" onAction="#goClasses"/>
+        <Button fx:id="btnUsers"       text="Utilisateurs"    styleClass="nav-btn" maxWidth="Infinity" onAction="#goUsers"/>
+        <Region VBox.vgrow="ALWAYS"/><Separator/>
+        <Button text="Deconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+    </VBox></left>
+    <center><HBox styleClass="main-content" spacing="20">
+        <VBox HBox.hgrow="ALWAYS" spacing="12">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Text text="Salles" styleClass="page-title"/><Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="220" styleClass="form-input"/>
+                <Button text="Actualiser" styleClass="btn-secondary" onAction="#handleRefresh"/>
+            </HBox>
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colNumero" text="Numero" prefWidth="120"/>
+                    <TableColumn fx:id="colDescription" text="Description" prefWidth="280"/>
+                    <TableColumn fx:id="colNbChaises" text="Chaises" prefWidth="100"/>
+                </columns>
+                <placeholder><Label text="Aucune salle"/></placeholder>
+            </TableView>
+        </VBox>
+    </HBox></center>
+</BorderPane>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.Rectangle?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.DashboardController" styleClass="root-pane">
+    <left>
+        <VBox styleClass="sidebar" spacing="4" minWidth="210">
+            <VBox styleClass="sidebar-header" spacing="6">
+                <Text text="ISIG Paris" styleClass="sidebar-brand"/>
+                <Label fx:id="welcomeLabel" styleClass="sidebar-welcome" wrapText="true"/>
+                <Label fx:id="roleLabel"    styleClass="sidebar-role"/>
+            </VBox>
+            <Separator/>
+            <Button fx:id="btnDashboard"   text="Tableau de bord" styleClass="nav-btn,nav-active" maxWidth="Infinity" onAction="#goDashboard"/>
+            <Button fx:id="btnEtudiants"   text="Etudiants"       styleClass="nav-btn" maxWidth="Infinity" onAction="#goEtudiants"/>
+            <Button fx:id="btnEnseignants" text="Enseignants"     styleClass="nav-btn" maxWidth="Infinity" onAction="#goEnseignants"/>
+            <Button fx:id="btnCours"       text="Cours"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goCours"/>
+            <Button fx:id="btnNotes"       text="Notes"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goNotes"/>
+            <Button fx:id="btnSalles"      text="Salles"          styleClass="nav-btn" maxWidth="Infinity" onAction="#goSalles"/>
+            <Button fx:id="btnContacts"    text="Contacts"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goContacts"/>
+            <Button fx:id="btnSessions"    text="Sessions"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goSessions"/>
+            <Button fx:id="btnFormations"  text="Formations"      styleClass="nav-btn" maxWidth="Infinity" onAction="#goFormations"/>
+            <Button fx:id="btnClasses"     text="Classes"         styleClass="nav-btn" maxWidth="Infinity" onAction="#goClasses"/>
+            <Button fx:id="btnUsers"       text="Utilisateurs"    styleClass="nav-btn" maxWidth="Infinity" onAction="#goUsers"/>
+            <Region VBox.vgrow="ALWAYS"/><Separator/>
+            <Button text="Deconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox styleClass="main-content" spacing="20">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Text text="Tableau de bord" styleClass="page-title"/>
+                        <Text text="Vue d'ensemble – ISIG Paris" styleClass="page-subtitle"/>
+                    </VBox>
+                    <Button text="Actualiser" styleClass="btn-secondary" onAction="#handleRefresh"/>
+                </HBox>
+
+                <!-- 6 cartes statistiques -->
+                <HBox spacing="12">
+                    <VBox styleClass="stat-card,stat-green" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="ETUDIANTS" styleClass="stat-label"/>
+                        <Label fx:id="nbEtudiantsLabel" text="–" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-blue" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="ENSEIGNANTS" styleClass="stat-label"/>
+                        <Label fx:id="nbEnseignantsLabel" text="–" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-amber" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="COURS" styleClass="stat-label"/>
+                        <Label fx:id="nbCoursLabel" text="–" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-purple" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="SESSIONS" styleClass="stat-label"/>
+                        <Label fx:id="nbSessionsLabel" text="–" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-teal" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="FORMATIONS" styleClass="stat-label"/>
+                        <Label fx:id="nbFormationsLabel" text="–" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-rose" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="CLASSES" styleClass="stat-label"/>
+                        <Label fx:id="nbClassesLabel" text="–" styleClass="stat-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- LIGNE 1 : Types + Notes par classe -->
+                <HBox spacing="16">
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label text="Étudiants par type de formation" styleClass="chart-title"/>
+                        <Label text="Nombre et pourcentage par type — Survolez pour détails" styleClass="chart-legend-label"/>
+                        <BarChart fx:id="repartitionTypeChart" prefHeight="300" animated="false" barGap="4" categoryGap="30">
+                            <xAxis><CategoryAxis side="BOTTOM" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 13px;"/></xAxis>
+                            <yAxis><NumberAxis lowerBound="0" tickUnit="1" style="-fx-tick-label-fill: #52525b;"/></yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label text="Notes moyennes par classe (/20)" styleClass="chart-title"/>
+                        <Label text="Vert ≥14 • Orange 10-13 • Rouge &lt;10 — Survolez pour détails" styleClass="chart-legend-label"/>
+                        <BarChart fx:id="notesMoyennesClasseChart" prefHeight="300" animated="false" barGap="2" categoryGap="10">
+                            <xAxis><CategoryAxis side="BOTTOM" tickLabelRotation="-30" tickLabelGap="4" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 11px;"/></xAxis>
+                            <yAxis><NumberAxis lowerBound="0" upperBound="20" tickUnit="5" style="-fx-tick-label-fill: #52525b;"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+
+                <!-- LIGNE 2 : Remplissage + Charge -->
+                <HBox spacing="16">
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label text="Taux de remplissage des sessions (%)" styleClass="chart-title"/>
+                        <Label text="Vert &lt;75% • Orange ≥75% • Rouge ≥100% — Survolez pour détails" styleClass="chart-legend-label"/>
+                        <BarChart fx:id="tauxRemplissageChart" prefHeight="300" animated="false" barGap="2" categoryGap="8">
+                            <xAxis><CategoryAxis side="BOTTOM" tickLabelRotation="-30" tickLabelGap="4" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 11px;"/></xAxis>
+                            <yAxis><NumberAxis lowerBound="0" upperBound="100" tickUnit="25" style="-fx-tick-label-fill: #52525b;"/></yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label text="Charge par enseignant (cours + sessions)" styleClass="chart-title"/>
+                        <HBox spacing="16" alignment="CENTER_LEFT">
+                            <HBox spacing="4" alignment="CENTER_LEFT">
+                                <Rectangle width="12" height="12" arcWidth="3" arcHeight="3" style="-fx-fill: #2563eb;"/>
+                                <Label text="Nb cours" styleClass="chart-legend-label"/>
+                            </HBox>
+                            <HBox spacing="4" alignment="CENTER_LEFT">
+                                <Rectangle width="12" height="12" arcWidth="3" arcHeight="3" style="-fx-fill: #f59e0b;"/>
+                                <Label text="Nb sessions" styleClass="chart-legend-label"/>
+                            </HBox>
+                            <Label text="— Survolez pour détails" styleClass="chart-legend-label"/>
+                        </HBox>
+                        <BarChart fx:id="chargeEnseignantChart" prefHeight="300" animated="false" barGap="1" categoryGap="14">
+                            <xAxis><CategoryAxis side="BOTTOM" tickLabelRotation="-20" tickLabelGap="4" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 11px;"/></xAxis>
+                            <yAxis><NumberAxis lowerBound="0" tickUnit="1" style="-fx-tick-label-fill: #52525b;"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

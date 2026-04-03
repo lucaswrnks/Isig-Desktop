@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.UserController" styleClass="root-pane">
+    <left>
+        <VBox styleClass="sidebar" spacing="4" minWidth="210">
+            <VBox styleClass="sidebar-header" spacing="6"><Text text="ISIG Paris" styleClass="sidebar-brand"/></VBox>
+            <Separator/>
+            <Button fx:id="btnDashboard"   text="Tableau de bord" styleClass="nav-btn" maxWidth="Infinity" onAction="#goDashboard"/>
+            <Button fx:id="btnEtudiants"   text="Etudiants"       styleClass="nav-btn" maxWidth="Infinity" onAction="#goEtudiants"/>
+            <Button fx:id="btnEnseignants" text="Enseignants"     styleClass="nav-btn" maxWidth="Infinity" onAction="#goEnseignants"/>
+            <Button fx:id="btnCours"       text="Cours"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goCours"/>
+            <Button fx:id="btnNotes"       text="Notes"           styleClass="nav-btn" maxWidth="Infinity" onAction="#goNotes"/>
+            <Button fx:id="btnSalles"      text="Salles"          styleClass="nav-btn" maxWidth="Infinity" onAction="#goSalles"/>
+            <Button fx:id="btnContacts"    text="Contacts"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goContacts"/>
+            <Button fx:id="btnSessions"    text="Sessions"        styleClass="nav-btn" maxWidth="Infinity" onAction="#goSessions"/>
+            <Button fx:id="btnFormations"  text="Formations"      styleClass="nav-btn" maxWidth="Infinity" onAction="#goFormations"/>
+            <Button fx:id="btnClasses"     text="Classes"         styleClass="nav-btn" maxWidth="Infinity" onAction="#goClasses"/>
+            <Button fx:id="btnUsers"       text="Utilisateurs"    styleClass="nav-btn,nav-active" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/><Separator/>
+            <Button text="Deconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+    <center>
+        <HBox styleClass="main-content" spacing="20">
+            <!-- Tableau gauche -->
+            <VBox HBox.hgrow="ALWAYS" spacing="12">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Text text="Utilisateurs" styleClass="page-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="220" styleClass="form-input"/>
+                    <Button text="Actualiser" styleClass="btn-secondary" onAction="#handleRefresh"/>
+                </HBox>
+                <Label fx:id="statusLabel" styleClass="status-label"/>
+                <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId"       text="ID"       prefWidth="50"/>
+                        <TableColumn fx:id="colUsername" text="Username" prefWidth="140"/>
+                        <TableColumn fx:id="colEmail"    text="Email"    prefWidth="200"/>
+                        <TableColumn fx:id="colNom"      text="Nom"      prefWidth="110"/>
+                        <TableColumn fx:id="colPrenom"   text="Prenom"   prefWidth="110"/>
+                        <TableColumn fx:id="colRole"     text="Role"     prefWidth="110"/>
+                        <TableColumn fx:id="colStatus"   text="Statut"   prefWidth="90"/>
+                    </columns>
+                    <placeholder><Label text="Aucun utilisateur"/></placeholder>
+                </TableView>
+            </VBox>
+            <!-- Panneau droit : detail + creation -->
+            <VBox spacing="14" minWidth="290" maxWidth="310">
+                <!-- Detail utilisateur sélectionné -->
+                <!-- Formulaire creation utilisateur (admin) -->
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
