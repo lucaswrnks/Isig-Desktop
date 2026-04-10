@@ -1,6 +1,8 @@
 package controller;
 
 import config.ApiConfig;
+import javafx.collections.FXCollections;
+import java.util.LinkedHashMap;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -20,6 +22,7 @@ import java.util.*;
  * GRAPH 2 : BarChart – Notes moyennes par classe (/20)
  * GRAPH 3 : BarChart – Taux de remplissage des sessions (%)
  * GRAPH 4 : BarChart – Charge par enseignant (cours + sessions)
+ * GRAPH 5 : PieChart – Note moyenne par formation
  */
 public class DashboardController extends BaseController {
 
@@ -31,11 +34,15 @@ public class DashboardController extends BaseController {
     @FXML private Label nbClassesLabel;
     @FXML private Label welcomeLabel;
     @FXML private Label roleLabel;
+    @FXML private Label nbAvisLabel;
 
     @FXML private BarChart<String, Number> repartitionTypeChart;
     @FXML private BarChart<String, Number> notesMoyennesClasseChart;
     @FXML private BarChart<String, Number> tauxRemplissageChart;
     @FXML private BarChart<String, Number> chargeEnseignantChart;
+    @FXML private PieChart avisFormationChart;
+    @FXML private BarChart<String, Number> moyenneFormationChart;
+    @FXML private BarChart<String, Number> nbAvisFormationChart;
 
     @FXML
     public void initialize() {
@@ -60,6 +67,7 @@ public class DashboardController extends BaseController {
             List<Note>       notes       = ApiService.getNotes();
             List<Formation>  formations  = ApiService.getFormations();
             List<Classe>     classes     = ApiService.getClasses();
+            List<AvisFormation> avisFormations = ApiService.getAvisFormations();
 
             Platform.runLater(() -> {
                 if (nbEtudiantsLabel   != null) nbEtudiantsLabel.setText(String.valueOf(etudiants.size()));
@@ -68,21 +76,38 @@ public class DashboardController extends BaseController {
                 if (nbSessionsLabel    != null) nbSessionsLabel.setText(String.valueOf(sessions.size()));
                 if (nbFormationsLabel  != null) nbFormationsLabel.setText(String.valueOf(formations.size()));
                 if (nbClassesLabel     != null) nbClassesLabel.setText(String.valueOf(classes.size()));
+                if (nbAvisLabel != null) nbAvisLabel.setText(String.valueOf(avisFormations.size()));
+                
 
                 clearBarChart(repartitionTypeChart);
                 clearBarChart(notesMoyennesClasseChart);
                 clearBarChart(tauxRemplissageChart);
                 clearBarChart(chargeEnseignantChart);
+                clearPieChart(avisFormationChart);
+                clearBarChart(moyenneFormationChart);
+                clearBarChart(nbAvisFormationChart);
+                
+               
+                
 
                 buildRepartitionType(etudiants, classes, formations);
                 buildNotesMoyennesParClasse(notes, etudiants, classes, formations);
                 buildTauxRemplissage(sessions);
                 buildChargeEnseignant(enseignants, cours, sessions);
+                buildAvisParFormation(avisFormations, formations);
+                buildMoyenneParFormation(avisFormations, formations);
+                buildNbAvisParFormation(avisFormations, formations);
             });
         }).start();
     }
 
-    // ═══════════════════════════════════════════════════════════════════
+    private void clearPieChart(PieChart chart) {
+        if (chart == null) return;
+        chart.setAnimated(false);
+        chart.getData().clear();
+    }
+
+	// ═══════════════════════════════════════════════════════════════════
     //  GRAPH 1 : BarChart – Étudiants par type de formation
     //  Chaque barre = un type (BTS, Bachelor, Licence, Master)
     //  Avec le nombre et le % affichés au-dessus de chaque barre
@@ -329,16 +354,190 @@ public class DashboardController extends BaseController {
                 Tooltip.install(seriesSessions.getData().get(i).getNode(), new Tooltip(tip));
         }
     }
+    
+ // ═══════════════════════════════════════════════════════════════════
+//  GRAPH 5 : PieChart – Répartition des notes (avis étudiants)
+// ═══════════════════════════════════════════════════════════════════
+    private void buildAvisParFormation(List<AvisFormation> avis, List<Formation> formations) {
+        if (avisFormationChart == null) return;
+        avisFormationChart.setAnimated(false);
+        avisFormationChart.getData().clear();
+        avisFormationChart.setLabelsVisible(false); // désactiver les labels sur le camembert
+
+        if (avis.isEmpty()) return;
+
+        Map<Integer, Integer> compteur = new LinkedHashMap<>();
+        for (int i = 5; i >= 1; i--) compteur.put(i, 0);
+        for (AvisFormation a : avis) compteur.merge(a.getNote(), 1, Integer::sum);
+
+        int total = avis.size();
+
+        List<PieChart.Data> dataList = new ArrayList<>();
+        compteur.entrySet().stream()
+            .filter(e -> e.getValue() > 0)
+            .forEach(e -> {
+                int pct = Math.round((float) e.getValue() / total * 100);
+                String label = e.getKey() + " étoiles : " + e.getValue() + " (" + pct + "%)";
+                dataList.add(new PieChart.Data(label, e.getValue()));
+            });
+
+        avisFormationChart.setData(FXCollections.observableArrayList(dataList));
+        avisFormationChart.setLegendVisible(true);
+        avisFormationChart.setStyle("-fx-legend-visible: true;");
+        avisFormationChart.lookupAll(".chart-legend-item").forEach(node -> 
+            node.setStyle("-fx-text-fill: #3f3f46; -fx-font-size: 11px;")
+        );
+
+        // Appliquer les couleurs après que le layout soit fait
+        Platform.runLater(() -> {
+            String[] colors = {"#ef4444", "#f59e0b", "#eab308", "#22c55e", "#16a34a"};
+            for (PieChart.Data d : avisFormationChart.getData()) {
+                if (d.getNode() != null) {
+                    int note = Character.getNumericValue(d.getName().charAt(0));
+                    String color = (note >= 1 && note <= 5) ? colors[note - 1] : "#71717a";
+                    d.getNode().setStyle("-fx-pie-color:" + color + ";");
+                    Tooltip.install(d.getNode(), new Tooltip(d.getName()));
+                }
+            }
+
+            // Forcer les couleurs de la légende aussi
+            int i = 0;
+            for (PieChart.Data d : avisFormationChart.getData()) {
+                int note = Character.getNumericValue(d.getName().charAt(0));
+                String color = (note >= 1 && note <= 5) ? colors[note - 1] : "#71717a";
+                javafx.scene.Node legendItem = avisFormationChart.lookup(".data" + i + ".chart-legend-item-symbol");
+                if (legendItem != null) legendItem.setStyle("-fx-background-color:" + color + ";");
+                i++;
+            }
+        });
+    }
+    
+ // ═══════════════════════════════════════════════════════════════════
+//  GRAPH 6 : BarChart – Note moyenne par formation (avis /5)
+// ═══════════════════════════════════════════════════════════════════
+private void buildMoyenneParFormation(List<AvisFormation> avis, List<Formation> formations) {
+    if (moyenneFormationChart == null) return;
+
+    // Regrouper les notes par formation
+    Map<Integer, List<Integer>> notesParFormation = new HashMap<>();
+    for (AvisFormation a : avis)
+        notesParFormation.computeIfAbsent(a.getId_formation(), k -> new ArrayList<>()).add(a.getNote());
+
+    XYChart.Series<String, Number> series = new XYChart.Series<>();
+    series.setName("Moyenne /5");
+
+    for (Formation f : formations) {
+        List<Integer> notes = notesParFormation.get(f.getId());
+        if (notes != null && !notes.isEmpty()) {
+            double moy = notes.stream().mapToInt(Integer::intValue).average().orElse(0);
+            double arrondi = Math.round(moy * 10.0) / 10.0;
+            String label = shortFormationLabel(f.getNom());
+            series.getData().add(new XYChart.Data<>(label, arrondi));
+        }
+    }
+
+    if (series.getData().isEmpty()) return;
+
+    moyenneFormationChart.getData().add(series);
+    moyenneFormationChart.setLegendVisible(false);
+
+    moyenneFormationChart.layout();
+    String[] barColors = {"#7c3aed", "#2563eb", "#0891b2", "#16a34a", "#d97706", "#e11d48", "#8b5cf6", "#06b6d4", "#f59e0b", "#ec4899"};
+    int idx = 0;
+
+    for (XYChart.Data<String, Number> d : series.getData()) {
+        if (d.getNode() != null) {
+            double val = d.getYValue().doubleValue();
+            String color = idx < barColors.length ? barColors[idx] : "#52525b";
+            d.getNode().setStyle("-fx-bar-fill:" + color + ";");
+            addValueLabel(d, val + "/5");
+
+            // Trouver le nb d'avis pour le tooltip
+            int formId = formations.stream()
+            		.filter(f -> shortFormationLabel(f.getNom()).equals(d.getXValue()))
+                .map(Formation::getId).findFirst().orElse(-1);
+            int nbAvis = notesParFormation.getOrDefault(formId, new ArrayList<>()).size();
+
+            Tooltip.install(d.getNode(), new Tooltip(
+                d.getXValue()
+                + "\nNote moyenne : " + val + " / 5"
+                + "\nNombre d'avis : " + nbAvis
+            ));
+            idx++;
+        }
+    }
+}
+
+//═══════════════════════════════════════════════════════════════════
+//GRAPH 7 : BarChart – Nombre d'avis par formation
+//═══════════════════════════════════════════════════════════════════
+private void buildNbAvisParFormation(List<AvisFormation> avis, List<Formation> formations) {
+if (nbAvisFormationChart == null) return;
+
+// Compter les avis par formation
+Map<Integer, Integer> compteur = new HashMap<>();
+for (AvisFormation a : avis)
+    compteur.merge(a.getId_formation(), 1, Integer::sum);
+
+XYChart.Series<String, Number> series = new XYChart.Series<>();
+series.setName("Nb avis");
+
+String[] barColors = {"#7c3aed", "#2563eb", "#0891b2", "#16a34a", "#d97706", "#e11d48", "#8b5cf6", "#06b6d4", "#f59e0b", "#ec4899"};
+
+for (Formation f : formations) {
+    int nb = compteur.getOrDefault(f.getId(), 0);
+    if (nb > 0) {
+        String label = shortFormationLabel(f.getNom());
+        series.getData().add(new XYChart.Data<>(label, nb));
+    }
+}
+
+if (series.getData().isEmpty()) return;
+
+nbAvisFormationChart.getData().add(series);
+nbAvisFormationChart.setLegendVisible(false);
+
+nbAvisFormationChart.layout();
+int idx = 0;
+for (XYChart.Data<String, Number> d : series.getData()) {
+    if (d.getNode() != null) {
+        String color = idx < barColors.length ? barColors[idx] : "#52525b";
+        d.getNode().setStyle("-fx-bar-fill:" + color + ";");
+        addValueLabel(d, String.valueOf(d.getYValue().intValue()));
+
+        Tooltip.install(d.getNode(), new Tooltip(
+            d.getXValue()
+            + "\nNombre d'avis : " + d.getYValue().intValue()
+        ));
+        idx++;
+    }
+}
+}
 
     // ═══════════════════════════════════════════════════════════════════
     //  UTILITAIRES
     // ═══════════════════════════════════════════════════════════════════
+
+private String shortFormationLabel(String nom) {
+    if (nom == null) return "?";
+    return nom.replace("Services Informatiques aux Organisations – option ", "SIO ")
+              .replace("Développement Web & Mobile", "Dev Web")
+              .replace("Cybersécurité & Réseaux", "Cyber Rés.")
+              .replace("Intelligence Artificielle & Data", "IA & Data")
+              .replace("Informatique parcours Génie Logiciel", "Génie Log.")
+              .replace("Informatique parcours Réseaux & Systèmes", "Rés. & Sys.")
+              .replace("Ingénierie Logicielle", "Ing. Log.")
+              .replace("Data Science & Intelligence Artificielle", "DS & IA")
+              .replace("Cybersécurité", "Cyber");
+}
 
     private void clearBarChart(BarChart<?, ?> chart) {
         if (chart == null) return;
         chart.setAnimated(false);
         chart.getData().clear();
     }
+    
+   
 
     private void addValueLabel(XYChart.Data<String, Number> data, String text) {
         Label label = new Label(text);

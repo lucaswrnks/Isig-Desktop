@@ -69,10 +69,19 @@ public abstract class BaseController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/" + fxml));
             Parent root = loader.load();
-            Scene scene = new Scene(root, 1280, 760);
+            
+            // Garder la taille actuelle de la fenêtre
+            double w = app.mainFX.primaryStage.getWidth();
+            double h = app.mainFX.primaryStage.getHeight();
+            
+            Scene scene = new Scene(root);
             scene.getStylesheets().add(getClass().getResource("/view/style.css").toExternalForm());
             app.mainFX.primaryStage.setTitle("ISIG Paris – " + titre);
             app.mainFX.primaryStage.setScene(scene);
+            
+            // Restaurer la taille
+            app.mainFX.primaryStage.setWidth(w);
+            app.mainFX.primaryStage.setHeight(h);
         } catch (Exception e) { e.printStackTrace(); }
     }
 

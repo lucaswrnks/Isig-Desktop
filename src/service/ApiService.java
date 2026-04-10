@@ -519,4 +519,14 @@ public class ApiService {
         try { return HttpUtil.delete("/users/" + id).statusCode() == 200; }
         catch (Exception ex) { ex.printStackTrace(); return false; }
     }
+    
+ // ── AVIS ─────────────────────────────────────────────────────────────────
+    public static List<AvisFormation> getAvisFormations() {
+        try {
+            HttpResponse<String> res = HttpUtil.get("/avis-formations");
+            if (res.statusCode() == 200)
+                return Arrays.asList(gson.fromJson(res.body(), AvisFormation[].class));
+        } catch (Exception e) { e.printStackTrace(); }
+        return new ArrayList<>();
+    }
 }

@@ -25,7 +25,7 @@
             <Button fx:id="btnClasses"     text="Classes"         styleClass="nav-btn" maxWidth="Infinity" onAction="#goClasses"/>
             <Button fx:id="btnUsers"       text="Utilisateurs"    styleClass="nav-btn" maxWidth="Infinity" onAction="#goUsers"/>
             <Region VBox.vgrow="ALWAYS"/><Separator/>
-            <Button text="Deconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+            <Button text="Déconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
         </VBox>
     </left>
     <center>
@@ -34,7 +34,7 @@
                 <HBox alignment="CENTER_LEFT" spacing="12">
                     <VBox spacing="4" HBox.hgrow="ALWAYS">
                         <Text text="Tableau de bord" styleClass="page-title"/>
-                        <Text text="Vue d'ensemble – ISIG Paris" styleClass="page-subtitle"/>
+                        <Text text="Vue d'ensemble - ISIG Paris" styleClass="page-subtitle"/>
                     </VBox>
                     <Button text="Actualiser" styleClass="btn-secondary" onAction="#handleRefresh"/>
                 </HBox>
@@ -65,13 +65,17 @@
                         <Label text="CLASSES" styleClass="stat-label"/>
                         <Label fx:id="nbClassesLabel" text="–" styleClass="stat-value"/>
                     </VBox>
+                    <VBox styleClass="stat-card,stat-amber" HBox.hgrow="ALWAYS" spacing="4">
+    <Label text="AVIS" styleClass="stat-label"/>
+    <Label fx:id="nbAvisLabel" text="–" styleClass="stat-value"/>
+</VBox>
                 </HBox>
 
                 <!-- LIGNE 1 : Types + Notes par classe -->
                 <HBox spacing="16">
                     <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
                         <Label text="Étudiants par type de formation" styleClass="chart-title"/>
-                        <Label text="Nombre et pourcentage par type — Survolez pour détails" styleClass="chart-legend-label"/>
+                        <Label text="Nombre et pourcentage par type" styleClass="chart-legend-label"/>
                         <BarChart fx:id="repartitionTypeChart" prefHeight="300" animated="false" barGap="4" categoryGap="30">
                             <xAxis><CategoryAxis side="BOTTOM" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 13px;"/></xAxis>
                             <yAxis><NumberAxis lowerBound="0" tickUnit="1" style="-fx-tick-label-fill: #52525b;"/></yAxis>
@@ -80,7 +84,7 @@
 
                     <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
                         <Label text="Notes moyennes par classe (/20)" styleClass="chart-title"/>
-                        <Label text="Vert ≥14 • Orange 10-13 • Rouge &lt;10 — Survolez pour détails" styleClass="chart-legend-label"/>
+                        <Label text="Vert ≥14 • Orange 10-13 • Rouge &lt;10" styleClass="chart-legend-label"/>
                         <BarChart fx:id="notesMoyennesClasseChart" prefHeight="300" animated="false" barGap="2" categoryGap="10">
                             <xAxis><CategoryAxis side="BOTTOM" tickLabelRotation="-30" tickLabelGap="4" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 11px;"/></xAxis>
                             <yAxis><NumberAxis lowerBound="0" upperBound="20" tickUnit="5" style="-fx-tick-label-fill: #52525b;"/></yAxis>
@@ -92,7 +96,7 @@
                 <HBox spacing="16">
                     <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
                         <Label text="Taux de remplissage des sessions (%)" styleClass="chart-title"/>
-                        <Label text="Vert &lt;75% • Orange ≥75% • Rouge ≥100% — Survolez pour détails" styleClass="chart-legend-label"/>
+                        <Label text="Vert &lt;75% • Orange ≥75% • Rouge ≥100%" styleClass="chart-legend-label"/>
                         <BarChart fx:id="tauxRemplissageChart" prefHeight="300" animated="false" barGap="2" categoryGap="8">
                             <xAxis><CategoryAxis side="BOTTOM" tickLabelRotation="-30" tickLabelGap="4" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 11px;"/></xAxis>
                             <yAxis><NumberAxis lowerBound="0" upperBound="100" tickUnit="25" style="-fx-tick-label-fill: #52525b;"/></yAxis>
@@ -110,7 +114,7 @@
                                 <Rectangle width="12" height="12" arcWidth="3" arcHeight="3" style="-fx-fill: #f59e0b;"/>
                                 <Label text="Nb sessions" styleClass="chart-legend-label"/>
                             </HBox>
-                            <Label text="— Survolez pour détails" styleClass="chart-legend-label"/>
+                            <Label text="" styleClass="chart-legend-label"/>
                         </HBox>
                         <BarChart fx:id="chargeEnseignantChart" prefHeight="300" animated="false" barGap="1" categoryGap="14">
                             <xAxis><CategoryAxis side="BOTTOM" tickLabelRotation="-20" tickLabelGap="4" style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 11px;"/></xAxis>
@@ -118,6 +122,53 @@
                         </BarChart>
                     </VBox>
                 </HBox>
+                
+ <!-- GRAPHIQUE 5 : Répartition des notes (avis étudiants) -->
+<HBox spacing="16">
+    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
+        <Label text="Répartition des notes distribué aux formation (avis étudiants)" styleClass="chart-title"/>
+        <Label text="Distribution des notes de 1 à 5 étoiles" styleClass="chart-legend-label"/>
+        <PieChart fx:id="avisFormationChart" prefHeight="300" animated="false" labelsVisible="true"/>
+    </VBox>
+</HBox>
+
+<!-- GRAPHIQUE 6 : Note moyenne par formation (avis étudiants) -->
+<HBox spacing="16">
+    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
+        <Label text="Note moyenne par formation (avis étudiants)" styleClass="chart-title"/>
+        <Label text="Moyenne des notes sur 5" styleClass="chart-legend-label"/>
+        <BarChart fx:id="moyenneFormationChart" prefHeight="300" animated="false"
+                  barGap="4" categoryGap="20">
+            <xAxis>
+                <CategoryAxis side="BOTTOM"
+                              style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 12px;"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis lowerBound="0" upperBound="5" tickUnit="1"
+                            style="-fx-tick-label-fill: #52525b;"/>
+            </yAxis>
+        </BarChart>
+    </VBox>
+</HBox>
+
+<!-- GRAPHIQUE 7 : Nombre d'avis par formation -->
+<HBox spacing="16">
+    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="6">
+        <Label text="Nombre d'avis par formation (avis étudiants)" styleClass="chart-title"/>
+        <Label text="Total des avis reçus par formation" styleClass="chart-legend-label"/>
+        <BarChart fx:id="nbAvisFormationChart" prefHeight="300" animated="false"
+                  barGap="4" categoryGap="20">
+            <xAxis>
+                <CategoryAxis side="BOTTOM"
+                              style="-fx-tick-label-fill: #52525b; -fx-tick-label-font-size: 12px;"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis lowerBound="0" tickUnit="1"
+                            style="-fx-tick-label-fill: #52525b;"/>
+            </yAxis>
+        </BarChart>
+    </VBox>
+</HBox>
 
             </VBox>
         </ScrollPane>
