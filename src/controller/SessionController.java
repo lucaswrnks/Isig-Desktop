@@ -102,8 +102,7 @@ public class SessionController extends BaseController {
         colTaux.setCellValueFactory(d ->
             new SimpleStringProperty(String.format("%.0f%%", d.getValue().getTauxRemplissage()))
         );
-        if (colClasses != null)
-            colClasses.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getClassesLabel()));
+       
 
         table.setRowFactory(tv -> new TableRow<Session>() {
             @Override protected void updateItem(Session s, boolean empty) {

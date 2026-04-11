@@ -25,14 +25,20 @@ public class Cours {
     }
 
     public String getFormationsLabel() {
-        if (formations == null || formations.isEmpty()) return "–";
+        if (classes == null || classes.isEmpty()) return "–";
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < formations.size(); i++) {
-            if (i > 0) sb.append(", ");
-            Formation f = formations.get(i);
-            sb.append("[").append(f.getType()).append("] ").append(f.getNom());
+        List<String> vus = new java.util.ArrayList<>();
+        for (Classe c : classes) {
+            if (c.getFormation() != null) {
+                String label = "[" + c.getFormation().getType() + "] " + c.getFormation().getNom();
+                if (!vus.contains(label)) {
+                    if (!vus.isEmpty()) sb.append(", ");
+                    sb.append(label);
+                    vus.add(label);
+                }
+            }
         }
-        return sb.toString();
+        return sb.length() > 0 ? sb.toString() : "–";
     }
 
     public int         getId()             { return id; }

@@ -15,7 +15,7 @@
             <Button fx:id="btnClasses"     text="Classes"         styleClass="nav-btn" maxWidth="Infinity" onAction="#goClasses"/>
         <Button fx:id="btnUsers"       text="Utilisateurs"    styleClass="nav-btn" maxWidth="Infinity" onAction="#goUsers"/>
         <Region VBox.vgrow="ALWAYS"/><Separator/>
-        <Button text="Deconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        <Button text="Déconnexion" styleClass="nav-btn,nav-logout" maxWidth="Infinity" onAction="#handleLogout"/>
     </VBox></left>
     <center><HBox styleClass="main-content" spacing="20">
         <VBox HBox.hgrow="ALWAYS" spacing="12">

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : sam. 11 avr. 2026 à 11:25
+-- Généré le : sam. 11 avr. 2026 à 22:09
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -172,7 +172,25 @@ INSERT INTO `cours_classe` (`id_cours`, `id_classe`) VALUES
 (3, 1),
 (3, 2),
 (3, 3),
-(3, 4);
+(3, 4),
+(4, 5),
+(4, 6),
+(4, 7),
+(5, 3),
+(5, 4),
+(6, 3),
+(6, 4),
+(7, 1),
+(7, 2),
+(7, 3),
+(7, 4),
+(8, 1),
+(8, 2),
+(9, 8),
+(9, 9),
+(9, 10),
+(10, 16),
+(10, 17);
 
 -- --------------------------------------------------------
 
@@ -536,7 +554,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `role`, `status`, `nom`, `prenom`, `phone`, `adresse`, `lastLogin`, `resetPasswordToken`, `resetPasswordExpires`, `createdAt`, `updatedAt`) VALUES
-(1, 'admin', 'admin@isig.fr', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'active', 'Admin', 'ADMIN', NULL, NULL, '2026-04-10 13:42:00', NULL, NULL, '2026-03-12 18:09:02', '2026-04-10 13:42:00'),
+(1, 'admin', 'admin@isig.fr', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'active', 'Admin', 'ADMIN', NULL, NULL, '2026-04-11 20:08:22', NULL, NULL, '2026-03-12 18:09:02', '2026-04-11 20:08:22'),
 (2, 'b.jean', 'b.jean@isig.fr', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'enseignant', 'active', 'Jean', 'Benoit', '0666778899', '10 rue de la Paix, Paris', '2026-04-06 12:52:35', NULL, NULL, '2026-03-12 18:09:02', '2026-04-06 12:52:35'),
 (3, 'p.marchand', 'p.marchand@isig.fr', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'enseignant', 'active', 'Marchand', 'Philippe', '0677889900', '6 allée des Roses, Lyon', NULL, NULL, NULL, '2026-03-12 18:09:02', '2026-03-12 18:09:02'),
 (4, 'n.girard', 'n.girard@isig.fr', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'enseignant', 'active', 'Girard', 'Nathalie', '0688990011', '18 rue Gambetta, Marseille', NULL, NULL, NULL, '2026-03-12 18:09:02', '2026-03-12 18:09:02'),
